@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-lg-5 mb-4">
+ <div class="row align-items-center g-4"><div class="col-lg-7">
+  <span class="eyebrow">CUSTOMER SERVICE, MADE SIMPLE</span>
+  <h1 class="display-5 fw-bold mt-3">Every issue deserves<br><span class="accent">a clear solution.</span></h1>
+  <p class="lead text-secondary mt-3">Create support tickets, follow progress, and communicate with our support team from one simple place.</p>
+  <a class="btn btn-primary btn-lg me-2" href="{{ url_for('register') }}">Get started <i class="bi bi-arrow-right"></i></a>
+  <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('login') }}">Sign in</a>
+ </div><div class="col-lg-5"><div class="hero-art"><i class="bi bi-chat-square-text"></i><div class="floating-note"><i class="bi bi-check-circle-fill text-success"></i> Ticket resolved</div></div></div></div>
+</section>
+<div class="row g-3">
+ {% for icon,title,desc in [('bi-ticket-perforated','Easy ticketing','Submit issues in a few simple steps.'),('bi-graph-up-arrow','Live tracking','Know the current status of every request.'),('bi-chat-dots','Direct communication','Keep all replies together in one conversation.')] %}
+ <div class="col-md-4"><div class="feature-card h-100"><i class="bi {{ icon }}"></i><h5>{{ title }}</h5><p>{{ desc }}</p></div></div>
+ {% endfor %}
+</div>
+{% endblock %}

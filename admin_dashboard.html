@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"><div><p class="eyebrow mb-1">ADMINISTRATION</p><h2 class="fw-bold mb-0">Admin Dashboard</h2><p class="text-secondary mb-0">Monitor and manage all customer requests.</p></div><div><a class="btn btn-outline-primary" href="{{ url_for('manage_users') }}">Manage Users</a> <a class="btn btn-primary" href="{{ url_for('reports') }}">View Reports</a></div></div>
+<div class="row g-3 mb-4">{% for label,value,icon in [('Total Tickets',stats.total,'bi-ticket'),('Open',stats.open,'bi-inbox'),('In Progress',stats.progress,'bi-hourglass-split'),('Resolved / Closed',stats.resolved,'bi-check2-circle')] %}
+<div class="col-6 col-xl-3"><div class="stat-card"><div><p>{{ label }}</p><h3>{{ value }}</h3></div><i class="bi {{ icon }}"></i></div></div>{% endfor %}</div>
+<div class="panel"><div class="panel-heading"><h5 class="mb-0">All tickets</h5><a href="{{ url_for('search_tickets') }}">Advanced search</a></div>
+{% if tickets %}<div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>ID</th><th>Customer ID</th><th>Subject</th><th>Priority</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody>
+{% for t in tickets %}<tr><td class="fw-semibold">#{{ t.id }}</td><td>{{ t.user_id }}</td><td>{{ t.subject }}</td><td><span class="priority {{ t.priority|lower }}">{{ t.priority }}</span></td><td><span class="status {{ t.status|lower|replace(' ','-') }}">{{ t.status }}</span></td><td>{{ t.created_at }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('ticket_detail',ticket_id=t.id) }}">Manage</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><i class="bi bi-inbox"></i><h5>No tickets available</h5></div>{% endif %}</div>
+{% endblock %}

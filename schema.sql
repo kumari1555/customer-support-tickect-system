@@ -1,0 +1,43 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE users (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ name TEXT NOT NULL,
+ email TEXT NOT NULL UNIQUE,
+ password TEXT NOT NULL,
+ role TEXT NOT NULL DEFAULT 'customer',
+ created_at TEXT NOT NULL
+);
+CREATE TABLE categories (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE);
+CREATE TABLE tickets (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ user_id INTEGER NOT NULL,
+ agent_id INTEGER,
+ subject TEXT NOT NULL,
+ description TEXT NOT NULL,
+ category TEXT NOT NULL,
+ priority TEXT NOT NULL DEFAULT 'Medium',
+ status TEXT NOT NULL DEFAULT 'Open',
+ created_at TEXT NOT NULL,
+ updated_at TEXT NOT NULL,
+ FOREIGN KEY(user_id) REFERENCES users(id),
+ FOREIGN KEY(agent_id) REFERENCES users(id)
+);
+CREATE TABLE ticket_messages (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ ticket_id INTEGER NOT NULL,
+ user_id INTEGER NOT NULL,
+ message TEXT NOT NULL,
+ created_at TEXT NOT NULL,
+ FOREIGN KEY(ticket_id) REFERENCES tickets(id) ON DELETE CASCADE,
+ FOREIGN KEY(user_id) REFERENCES users(id)
+);
+CREATE TABLE feedback (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ ticket_id INTEGER NOT NULL UNIQUE,
+ user_id INTEGER NOT NULL,
+ rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+ comment TEXT,
+ created_at TEXT NOT NULL,
+ FOREIGN KEY(ticket_id) REFERENCES tickets(id) ON DELETE CASCADE,
+ FOREIGN KEY(user_id) REFERENCES users(id)
+);

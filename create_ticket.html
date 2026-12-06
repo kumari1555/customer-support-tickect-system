@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Create Ticket{% endblock %}
+{% block content %}<div class="page-heading"><p class="eyebrow mb-1">NEW REQUEST</p><h2 class="fw-bold">Create a support ticket</h2><p class="text-secondary">Tell us what happened. Our team will get back to you.</p></div>
+<div class="form-panel"><form method="post">
+<div class="mb-3"><label class="form-label">Ticket subject</label><input class="form-control" name="subject" maxlength="150" required placeholder="Example: Unable to login to my account"></div>
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label">Category</label><select class="form-select" name="category" required>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></div>
+<div class="col-md-6 mb-3"><label class="form-label">Priority</label><select class="form-select" name="priority">{% for p in priorities %}<option {% if p=='Medium' %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></div></div>
+<div class="mb-4"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="6" required placeholder="Describe your issue in detail..."></textarea></div>
+<button class="btn btn-primary btn-lg">Submit Ticket</button> <a class="btn btn-light btn-lg" href="{{ url_for('dashboard') }}">Cancel</a>
+</form></div>{% endblock %}
